@@ -177,5 +177,33 @@ document.getElementById("copyAddress").addEventListener("click", async () => {
   }
 });
 
-/* ---------- 8. Footer year ---------- */
+/* ---------- 8. Hero video ----------
+   Only show the video once it has really loaded. If images/hero.mp4
+   doesn't exist yet, the glowing background shows instead of a black box. */
+const heroVideo = document.querySelector(".hero__video");
+heroVideo.addEventListener("loadeddata", () => heroVideo.classList.add("is-loaded"));
+
+/* ---------- 9. Scrolling tapes ----------
+   Copies the words until a strip is at least 2 screens wide, then doubles it.
+   The animation slides it exactly half way, so the loop never shows a gap. */
+function fillTape(track) {
+  const group = track.querySelector(".tape__group");
+  track.querySelectorAll(".tape__group:not(:first-child)").forEach((g) => g.remove());
+
+  while (track.scrollWidth < window.innerWidth * 1.2) {
+    track.appendChild(group.cloneNode(true));
+  }
+  // Duplicate everything once so both halves are identical
+  [...track.children].forEach((g) => track.appendChild(g.cloneNode(true)));
+}
+
+const tracks = document.querySelectorAll(".tape__track");
+tracks.forEach(fillTape);
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => tracks.forEach(fillTape), 200);
+});
+
+/* ---------- 10. Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();

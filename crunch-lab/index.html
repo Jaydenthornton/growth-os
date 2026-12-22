@@ -61,10 +61,15 @@
         Drop your video into images/hero.mp4 and it plays here automatically.
         Until then, the warm gradient behind it shows instead.
       -->
-      <video class="hero__video" autoplay muted loop playsinline poster="">
+      <video class="hero__video" autoplay muted loop playsinline>
         <source src="images/hero.mp4" type="video/mp4" />
       </video>
       <div class="hero__overlay"></div>
+
+      <!-- Soft glowing shapes that drift around behind the text -->
+      <div class="hero__blob hero__blob--gold" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--lime" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--cream" aria-hidden="true"></div>
 
       <div class="hero__content">
         <p class="hero__eyebrow reveal">Rouse Hill's dessert truck</p>
@@ -150,26 +155,45 @@
         </a>
       </div>
 
-      <!-- Swap these placeholders for real <img> / <video> tags (see README) -->
+      <!--
+        Your real posts, embedded straight from Instagram and TikTok.
+        To change a post: swap the long number (TikTok) or the code after /p/ (Instagram).
+      -->
       <div class="gallery">
-        <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" class="gallery__item reveal">
-          <span>Image</span>
-        </a>
-        <a href="https://www.tiktok.com/@crunchlabaus" target="_blank" rel="noopener" class="gallery__item gallery__item--video reveal">
-          <span>Video</span>
-        </a>
-        <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" class="gallery__item reveal">
-          <span>Image</span>
-        </a>
+        <!-- 1. Instagram post -->
+        <div class="gallery__item gallery__item--insta reveal">
+          <iframe src="https://www.instagram.com/p/DguaiovpL5k/embed/"
+                  title="Crunch Lab Instagram post" loading="lazy" scrolling="no"
+                  allowtransparency="true"></iframe>
+          <a class="gallery__chip" href="https://www.instagram.com/p/DguaiovpL5k/" target="_blank" rel="noopener">View on Instagram ↗</a>
+        </div>
+
+        <!-- 2. TikTok video (plays muted on a loop) -->
+        <div class="gallery__item reveal">
+          <iframe src="https://www.tiktok.com/player/v1/7719802772702514438?autoplay=1&amp;loop=1&amp;muted=1&amp;controls=0&amp;progress_bar=0&amp;play_button=0&amp;volume_control=1&amp;fullscreen_button=0&amp;timestamp=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0&amp;closed_caption=0"
+                  title="Crunch Lab TikTok video" loading="lazy"
+                  allow="autoplay; fullscreen; encrypted-media"></iframe>
+          <a class="gallery__chip" href="https://www.tiktok.com/@crunchlabaus/video/7719802772702514438" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+        </div>
+
+        <!-- 3. TikTok video -->
+        <div class="gallery__item reveal">
+          <iframe src="https://www.tiktok.com/player/v1/7720852094986636596?autoplay=1&amp;loop=1&amp;muted=1&amp;controls=0&amp;progress_bar=0&amp;play_button=0&amp;volume_control=1&amp;fullscreen_button=0&amp;timestamp=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0&amp;closed_caption=0"
+                  title="Crunch Lab TikTok video" loading="lazy"
+                  allow="autoplay; fullscreen; encrypted-media"></iframe>
+          <a class="gallery__chip" href="https://www.tiktok.com/@crunchlabaus/video/7720852094986636596" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+        </div>
       </div>
     </section>
 
     <!-- ============ SCROLLING BANNER ============ -->
-    <!-- The text is written twice so the loop looks seamless -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦&nbsp;</span>
-        <span>Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦ Crunch Lab ✦&nbsp;</span>
+    <!-- Two crossing strips. JavaScript copies the words until they fill any screen width -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--choc">
+        <div class="tape__track"><div class="tape__group"><span>Dubai Chocolate</span><i>✦</i><span>Pistachio</span><i>✦</i><span>Biscoff</span><i>✦</i><span>Nutella</span><i>✦</i><span>Bueno</span><i>✦</i></div></div>
+      </div>
+      <div class="tape tape--lime tape--reverse">
+        <div class="tape__track"><div class="tape__group"><span>Crunch Waffles</span><i>✦</i><span>Zalabia</span><i>✦</i><span>Loaded Cookies</span><i>✦</i><span>Extra loaded</span><i>✦</i></div></div>
       </div>
     </div>
 

@@ -31,7 +31,7 @@ Then open http://localhost:8000.
 | What | Where |
 |---|---|
 | Hero video | Save it as `images/hero.mp4`. It plays on its own. |
-| Gallery photos | In `index.html`, replace `<span>Image</span>` with `<img src="images/your-photo.jpg" alt="...">` |
+| Gallery posts | The 3 boxes embed your Instagram post and 2 TikToks. To show a different post, change the code after `/p/` (Instagram) or the long video number (TikTok) in `index.html`. |
 | Truck / Asser & Anas photo | Replace the `<span>` inside `.about__photo` the same way |
 | Phone number | Search `04XXXXXXXX` in `index.html` |
 | Order link | The **Order Now** button currently opens Instagram. Change its `href` if you get an ordering page. |
@@ -41,6 +41,6 @@ Then open http://localhost:8000.
 ## Features
 
 - Live address box: a real Google Map, a **Get directions** button, a **Copy address** button, and an **Open now / Closed** badge that uses Sydney time
-- Animations: logo float, sections that slide in as you scroll, a map that opens in a circle, ripples around the pin, the address typing itself out, and a scrolling banner
+- Animations: logo float, sections that slide in as you scroll, a map that opens in a circle, ripples around the pin, the address typing itself out, and two crossing scrolling banners
 - Mobile layout with a hamburger menu
 - Animations switch off automatically for visitors who turn on "reduce motion" on their device
