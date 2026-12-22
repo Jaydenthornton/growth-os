@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Crunch Lab | Waffles, Zalabia & Loaded Cookies · Rouse Hill</title>
+  <meta name="description" content="Crunch Lab food truck in Rouse Hill NSW. Dubai chocolate waffles, zalabia and loaded cookies." />
+
+  <!-- Google Fonts: Young Serif for headings, Lora for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="images/logo-badge.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="top">
+    <nav class="nav__inner" aria-label="Main">
+      <ul class="nav__links nav__links--left">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#find-us">Find us</a></li>
+      </ul>
+
+      <!-- Logo sits in the middle and hangs over the hero -->
+      <a href="#top" class="nav__logo" aria-label="Crunch Lab home">
+        <img src="images/logo-badge.png" alt="Crunch Lab logo" />
+      </a>
+
+      <ul class="nav__links nav__links--right">
+        <li><a href="#contact">Catering</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#order" class="nav__order">Order</a></li>
+      </ul>
+
+      <!-- Hamburger button: only visible on small screens -->
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile dropdown menu -->
+    <div class="nav__mobile" hidden>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#find-us">Find us</a>
+      <a href="#contact">Catering</a>
+      <a href="#contact">Contact</a>
+      <a href="#order">Order</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <!--
+        Drop your video into images/hero.mp4 and it plays here automatically.
+        Until then, the warm gradient behind it shows instead.
+      -->
+      <video class="hero__video" autoplay muted loop playsinline>
+        <source src="images/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <!-- Soft glowing shapes that drift around behind the text -->
+      <div class="hero__blob hero__blob--gold" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--lime" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--cream" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">Rouse Hill's dessert truck</p>
+        <h1 class="hero__title reveal">Crunch first.<br />Questions later.</h1>
+
+        <div class="hero__buttons reveal">
+          <a href="#menu" class="btn btn--lime">See the menu</a>
+          <a href="#find-us" class="btn btn--lime">Find the truck</a>
+        </div>
+
+        <div class="socials reveal">
+          <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" aria-label="Crunch Lab on Instagram" class="socials__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@crunchlabaus" target="_blank" rel="noopener" aria-label="Crunch Lab on TikTok" class="socials__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.5a7.8 7.8 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="menu" id="menu">
+      <img src="images/logo-wordmark.png" alt="The Crunch Lab" class="menu__wordmark reveal" />
+
+      <!-- Three cards side by side, like the original mockup.
+           Each flavour's --swatch colour is used for its dot and hover glow. -->
+      <div class="menu__grid">
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Crunch Waffles</h2>
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #6b8f3a">
+              <span class="flavour__swatch"></span>
+              <h3>Dubai Chocolate</h3>
+              <p>Rich chocolate, crunchy kunafa, pistachio</p>
+            </article>
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+            <article class="flavour" style="--swatch: #f3d9a4">
+              <span class="flavour__swatch"></span>
+              <h3>Classic</h3>
+              <p>Plain waffle, our chocolate base</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Zalabia</h2>
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #6b8f3a">
+              <span class="flavour__swatch"></span>
+              <h3>Dubai Chocolate</h3>
+              <p>Rich chocolate, crunchy kunafa, pistachio</p>
+            </article>
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+            <article class="flavour" style="--swatch: #f3d9a4">
+              <span class="flavour__swatch"></span>
+              <h3>Classic</h3>
+              <p>Honey syrup or icing sugar</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Loaded Cookies</h2>
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+          </div>
+        </article>
+      </div>
+
+      <!-- Extra sauce picker: tap sauces to add them, the total updates -->
+      <div class="extras reveal">
+        <p class="extras__title">Extra sauce. Make it extra loaded.</p>
+        <div class="extras__chips">
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #7a4a2e">Nutella <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #c7843f">Biscoff <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #e8c99a">Bueno <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="3" aria-pressed="false" style="--swatch: #93c572">Pistachio <b>+$3</b></button>
+        </div>
+        <p class="extras__total">Extras: <span id="extrasTotal">$0</span></p>
+      </div>
+
+      <!-- TODO: swap this link for your online ordering page when you have one -->
+      <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" class="btn btn--dark reveal" id="order">Order Now</a>
+    </section>
+
+    <!-- ============ FOLLOW US ============ -->
+    <section class="follow">
+      <h2 class="follow__title reveal">Follow us @Crunchlabs</h2>
+      <div class="socials socials--dark reveal">
+        <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" aria-label="Instagram" class="socials__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@crunchlabaus" target="_blank" rel="noopener" aria-label="TikTok" class="socials__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.5a7.8 7.8 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6Z"/></svg>
+        </a>
+      </div>
+
+      <!--
+        Your real posts, embedded straight from Instagram and TikTok.
+        To change a post: swap the long number (TikTok) or the code after /p/ (Instagram).
+      -->
+      <div class="gallery">
+        <!-- 1. Instagram post.
+             The embed is made bigger than the box and shifted so only the video shows;
+             Instagram's header, likes and comments are hidden outside the box. -->
+        <div class="gallery__item gallery__item--insta reveal">
+          <iframe src="https://www.instagram.com/p/DguaiovpL5k/embed/"
+                  title="Crunch Lab Instagram post" loading="lazy" scrolling="no"
+                  allowtransparency="true"></iframe>
+          <a class="gallery__chip" href="https://www.instagram.com/p/DguaiovpL5k/" target="_blank" rel="noopener">View on Instagram ↗</a>
+        </div>
+
+        <!-- 2. TikTok video (plays muted on a loop) -->
+        <div class="gallery__item reveal">
+          <iframe src="https://www.tiktok.com/player/v1/7719802772702514438?autoplay=1&amp;loop=1&amp;muted=1&amp;controls=0&amp;progress_bar=0&amp;play_button=0&amp;volume_control=1&amp;fullscreen_button=0&amp;timestamp=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0&amp;closed_caption=0"
+                  title="Crunch Lab TikTok video" loading="lazy"
+                  allow="autoplay; fullscreen; encrypted-media"></iframe>
+          <a class="gallery__chip" href="https://www.tiktok.com/@crunchlabaus/video/7719802772702514438" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+        </div>
+
+        <!-- 3. TikTok video -->
+        <div class="gallery__item reveal">
+          <iframe src="https://www.tiktok.com/player/v1/7720852094986636596?autoplay=1&amp;loop=1&amp;muted=1&amp;controls=0&amp;progress_bar=0&amp;play_button=0&amp;volume_control=1&amp;fullscreen_button=0&amp;timestamp=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0&amp;closed_caption=0"
+                  title="Crunch Lab TikTok video" loading="lazy"
+                  allow="autoplay; fullscreen; encrypted-media"></iframe>
+          <a class="gallery__chip" href="https://www.tiktok.com/@crunchlabaus/video/7720852094986636596" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCROLLING BANNER ============ -->
+    <!-- Bold chocolate strip. JS copies the words until they fill any screen -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>The Crunch Lab</span><i></i>
+          <span class="is-outline">Crunch Waffles</span><i></i>
+          <span>Zalabia</span><i></i>
+          <span class="is-outline">Loaded Cookies</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FIND US (live address box) ============ -->
+    <section class="find" id="find-us">
+      <div class="live-box reveal">
+        <!-- Live status badge: JavaScript fills this in -->
+        <div class="live-box__status" id="liveStatus">
+          <span class="live-box__dot"></span>
+          <span class="live-box__status-text">Checking…</span>
+        </div>
+
+        <!-- Real, interactive Google Map (no API key needed) -->
+        <div class="live-box__map">
+          <iframe
+            title="Map showing Crunch Lab at Market Ln, Rouse Hill"
+            src="https://maps.google.com/maps?q=Market%20Ln%2C%20Rouse%20Hill%20NSW%202155&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <!-- Animated pin + ripple drawn on top of the map -->
+          <div class="live-box__pin" aria-hidden="true">
+            <span class="live-box__ripple"></span>
+            <span class="live-box__ripple live-box__ripple--late"></span>
+          </div>
+        </div>
+
+        <div class="live-box__info">
+          <p class="live-box__label">We're parked at</p>
+          <!-- data-text is what the typing animation writes out -->
+          <p class="live-box__address" id="address" data-text="Market Ln, Rouse Hill NSW 2155">Market Ln, Rouse Hill NSW 2155</p>
+          <p class="live-box__clock">Local time: <span id="localTime">--:--</span></p>
+
+          <div class="live-box__actions">
+            <a class="btn btn--lime btn--small" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/dir/?api=1&destination=Market%20Ln%2C%20Rouse%20Hill%20NSW%202155">
+              Get directions
+            </a>
+            <button class="btn btn--outline btn--small" id="copyAddress" type="button">Copy address</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="find__side">
+        <div class="hours reveal">
+          <h2>Open Hours</h2>
+          <ul>
+            <!-- data-day: 1 = Monday ... 7 = Sunday. JS highlights today's row -->
+            <li data-days="1,2,3,4,5"><span>Monday – Friday</span><span>3:00pm – 11:00pm</span></li>
+            <li data-days="6,7"><span>Saturday – Sunday</span><span>12:00pm – 11:00pm</span></li>
+          </ul>
+        </div>
+
+        <!-- About block. Replace the placeholder with: <img src="images/truck.jpg" alt="..."> -->
+        <div class="about reveal" id="about">
+          <div class="about__photo"><span>Photo of the truck or Asser &amp; Anas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATERING / CONTACT ============ -->
+    <section class="contact reveal" id="contact">
+      <h2>Catering &amp; events</h2>
+      <p>Want the truck at your party, school or work event? Send us a message.</p>
+      <div class="contact__actions">
+        <!-- TODO: put the real number in both places below -->
+        <a href="tel:04XXXXXXXX" class="btn btn--dark">Call 04XX XXX XXX</a>
+        <a href="https://www.instagram.com/crunchlabcl/" target="_blank" rel="noopener" class="btn btn--outline">DM on Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="images/logo-badge.png" alt="" class="footer__logo" />
+    <p>© <span id="year"></span> The Crunch Lab · Rouse Hill NSW</p>
+  </footer>
+
+  <!-- Little popup that says "Address copied!" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
