@@ -41,6 +41,7 @@ Then open http://localhost:8000.
 ## Features
 
 - Live address box: a real Google Map, a **Get directions** button, a **Copy address** button, and an **Open now / Closed** badge that uses Sydney time
-- Animations: logo float, sections that slide in as you scroll, a map that opens in a circle, ripples around the pin, the address typing itself out, and two crossing scrolling banners
+- Animations: logo float, sections that slide in as you scroll, a map that opens in a circle, ripples around the pin, the address typing itself out, and a scrolling strip
+- Interactive menu: category tabs, flavour tiles that light up on hover, and an extra-sauce picker that adds up the total
 - Mobile layout with a hamburger menu
 - Animations switch off automatically for visitors who turn on "reduce motion" on their device

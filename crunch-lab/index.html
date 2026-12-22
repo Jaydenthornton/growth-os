@@ -95,48 +95,122 @@
     <section class="menu" id="menu">
       <img src="images/logo-wordmark.png" alt="The Crunch Lab" class="menu__wordmark reveal" />
 
-      <div class="menu__grid">
-        <!-- Card 1 -->
-        <article class="menu-card reveal">
-          <h2 class="menu-card__title">Crunch Waffles</h2>
-          <ul class="menu-card__list">
-            <li><strong>Dubai Chocolate</strong><span>Rich chocolate, crunchy kunafa, pistachio</span></li>
-            <li><strong>Pistachio</strong><span>Pistachio sauce, crushed pistachios</span></li>
-            <li><strong>Biscoff</strong><span>Biscoff spread, crushed biscuits</span></li>
-            <li><strong>Nutella</strong><span>Nutella, crushed hazelnut</span></li>
-            <li><strong>Bueno</strong><span>Bueno spread, crushed Bueno</span></li>
-            <li><strong>Classic</strong><span>Plain waffle, our chocolate base</span></li>
-          </ul>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="menu-card reveal">
-          <h2 class="menu-card__title">Zalabia</h2>
-          <ul class="menu-card__list">
-            <li><strong>Dubai Chocolate</strong><span>Rich chocolate, crunchy kunafa, pistachio</span></li>
-            <li><strong>Pistachio</strong><span>Pistachio sauce, crushed pistachios</span></li>
-            <li><strong>Biscoff</strong><span>Biscoff spread, crushed biscuits</span></li>
-            <li><strong>Nutella</strong><span>Nutella, crushed hazelnut</span></li>
-            <li><strong>Bueno</strong><span>Bueno spread, crushed Bueno</span></li>
-            <li><strong>Classic</strong><span>Honey syrup or icing sugar</span></li>
-          </ul>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="menu-card reveal">
-          <h2 class="menu-card__title">Loaded Cookies</h2>
-          <ul class="menu-card__list">
-            <li><strong>Pistachio</strong><span>Pistachio sauce, crushed pistachios</span></li>
-            <li><strong>Biscoff</strong><span>Biscoff spread, crushed biscuits</span></li>
-            <li><strong>Nutella</strong><span>Nutella, crushed hazelnut</span></li>
-            <li><strong>Bueno</strong><span>Bueno spread, crushed Bueno</span></li>
-          </ul>
-        </article>
+      <!-- Tabs: click one to switch category. JS moves the lime slider behind it -->
+      <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
+        <span class="menu-tabs__slider" aria-hidden="true"></span>
+        <button class="menu-tabs__btn is-active" role="tab" aria-selected="true" data-panel="waffles">Crunch Waffles</button>
+        <button class="menu-tabs__btn" role="tab" aria-selected="false" data-panel="zalabia">Zalabia</button>
+        <button class="menu-tabs__btn" role="tab" aria-selected="false" data-panel="cookies">Loaded Cookies</button>
       </div>
 
+      <!-- One panel per tab. Each tile's --swatch colour matches the flavour -->
+      <div class="menu-board reveal">
+        <div class="menu-panel is-active" id="waffles" role="tabpanel">
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #6b8f3a">
+              <span class="flavour__swatch"></span>
+              <h3>Dubai Chocolate</h3>
+              <p>Rich chocolate, crunchy kunafa, pistachio</p>
+            </article>
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+            <article class="flavour" style="--swatch: #f3d9a4">
+              <span class="flavour__swatch"></span>
+              <h3>Classic</h3>
+              <p>Plain waffle, our chocolate base</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="zalabia" role="tabpanel" hidden>
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #6b8f3a">
+              <span class="flavour__swatch"></span>
+              <h3>Dubai Chocolate</h3>
+              <p>Rich chocolate, crunchy kunafa, pistachio</p>
+            </article>
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+            <article class="flavour" style="--swatch: #f3d9a4">
+              <span class="flavour__swatch"></span>
+              <h3>Classic</h3>
+              <p>Honey syrup or icing sugar</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="cookies" role="tabpanel" hidden>
+          <div class="flavours">
+            <article class="flavour" style="--swatch: #93c572">
+              <span class="flavour__swatch"></span>
+              <h3>Pistachio</h3>
+              <p>Pistachio sauce, crushed pistachios</p>
+            </article>
+            <article class="flavour" style="--swatch: #c7843f">
+              <span class="flavour__swatch"></span>
+              <h3>Biscoff</h3>
+              <p>Biscoff spread, crushed biscuits</p>
+            </article>
+            <article class="flavour" style="--swatch: #7a4a2e">
+              <span class="flavour__swatch"></span>
+              <h3>Nutella</h3>
+              <p>Nutella, crushed hazelnut</p>
+            </article>
+            <article class="flavour" style="--swatch: #e8c99a">
+              <span class="flavour__swatch"></span>
+              <h3>Bueno</h3>
+              <p>Bueno spread, crushed Bueno</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra sauce picker: tap sauces to add them, the total updates -->
       <div class="extras reveal">
         <p class="extras__title">Extra sauce. Make it extra loaded.</p>
-        <p>Nutella $2 · Biscoff $2 · Bueno $2 · Pistachio $3</p>
+        <div class="extras__chips">
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #7a4a2e">Nutella <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #c7843f">Biscoff <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="2" aria-pressed="false" style="--swatch: #e8c99a">Bueno <b>+$2</b></button>
+          <button class="sauce" type="button" data-price="3" aria-pressed="false" style="--swatch: #93c572">Pistachio <b>+$3</b></button>
+        </div>
+        <p class="extras__total">Extras: <span id="extrasTotal">$0</span></p>
       </div>
 
       <!-- TODO: swap this link for your online ordering page when you have one -->
@@ -187,13 +261,13 @@
     </section>
 
     <!-- ============ SCROLLING BANNER ============ -->
-    <!-- Two crossing strips. JavaScript copies the words until they fill any screen width -->
-    <div class="tapes" aria-hidden="true">
-      <div class="tape tape--choc">
-        <div class="tape__track"><div class="tape__group"><span>Dubai Chocolate</span><i>✦</i><span>Pistachio</span><i>✦</i><span>Biscoff</span><i>✦</i><span>Nutella</span><i>✦</i><span>Bueno</span><i>✦</i></div></div>
-      </div>
-      <div class="tape tape--lime tape--reverse">
-        <div class="tape__track"><div class="tape__group"><span>Crunch Waffles</span><i>✦</i><span>Zalabia</span><i>✦</i><span>Loaded Cookies</span><i>✦</i><span>Extra loaded</span><i>✦</i></div></div>
+    <!-- A plain strip like the mockup. JS copies the words until they fill any screen -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>The Crunch Lab</span><img src="images/logo-badge.png" alt="" />
+          <span>Rouse Hill</span><img src="images/logo-badge.png" alt="" />
+        </div>
       </div>
     </div>
 

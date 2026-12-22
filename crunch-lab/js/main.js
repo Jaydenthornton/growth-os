@@ -183,12 +183,12 @@ document.getElementById("copyAddress").addEventListener("click", async () => {
 const heroVideo = document.querySelector(".hero__video");
 heroVideo.addEventListener("loadeddata", () => heroVideo.classList.add("is-loaded"));
 
-/* ---------- 9. Scrolling tapes ----------
+/* ---------- 9. Scrolling strip ----------
    Copies the words until a strip is at least 2 screens wide, then doubles it.
    The animation slides it exactly half way, so the loop never shows a gap. */
-function fillTape(track) {
-  const group = track.querySelector(".tape__group");
-  track.querySelectorAll(".tape__group:not(:first-child)").forEach((g) => g.remove());
+function fillStrip(track) {
+  const group = track.querySelector(".ticker__group");
+  track.querySelectorAll(".ticker__group:not(:first-child)").forEach((g) => g.remove());
 
   while (track.scrollWidth < window.innerWidth * 1.2) {
     track.appendChild(group.cloneNode(true));
@@ -197,13 +197,72 @@ function fillTape(track) {
   [...track.children].forEach((g) => track.appendChild(g.cloneNode(true)));
 }
 
-const tracks = document.querySelectorAll(".tape__track");
-tracks.forEach(fillTape);
+const tracks = document.querySelectorAll(".ticker__track");
+tracks.forEach(fillStrip);
 let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => tracks.forEach(fillTape), 200);
+  resizeTimer = setTimeout(() => tracks.forEach(fillStrip), 200);
 });
 
-/* ---------- 10. Footer year ---------- */
+/* ---------- 10. Menu tabs ---------- */
+const tabButtons = document.querySelectorAll(".menu-tabs__btn");
+const slider = document.querySelector(".menu-tabs__slider");
+
+// Moves the dark pill so it sits exactly behind the given button
+function moveSlider(button) {
+  slider.style.width = `${button.offsetWidth}px`;
+  slider.style.transform = `translateX(${button.offsetLeft}px)`;
+}
+
+tabButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    // Switch which button looks active
+    tabButtons.forEach((b) => {
+      b.classList.toggle("is-active", b === button);
+      b.setAttribute("aria-selected", String(b === button));
+    });
+    // Show the matching panel, hide the others
+    document.querySelectorAll(".menu-panel").forEach((panel) => {
+      const show = panel.id === button.dataset.panel;
+      panel.hidden = !show;
+      panel.classList.toggle("is-active", show);
+    });
+    moveSlider(button);
+  });
+});
+
+// Place the slider under the first tab once fonts have loaded (they change the width)
+const activeTab = () => document.querySelector(".menu-tabs__btn.is-active");
+document.fonts.ready.then(() => moveSlider(activeTab()));
+window.addEventListener("resize", () => moveSlider(activeTab()));
+
+/* ---------- 11. Extra sauce picker ---------- */
+const sauces = document.querySelectorAll(".sauce");
+const extrasTotal = document.getElementById("extrasTotal");
+
+// Restarts a CSS animation by taking the class off and putting it back
+function replay(el, className) {
+  el.classList.toggle(className, false);
+  void el.offsetWidth; // makes the browser notice the class was gone
+  el.classList.toggle(className, true);
+}
+
+sauces.forEach((sauce) => {
+  sauce.addEventListener("click", () => {
+    const isOn = sauce.getAttribute("aria-pressed") === "true";
+    sauce.setAttribute("aria-pressed", String(!isOn));
+    replay(sauce, "is-popping");
+
+    // Add up the prices of every selected sauce
+    let total = 0;
+    sauces.forEach((s) => {
+      if (s.getAttribute("aria-pressed") === "true") total += Number(s.dataset.price);
+    });
+    extrasTotal.textContent = `$${total}`;
+    replay(extrasTotal, "is-bumped");
+  });
+});
+
+/* ---------- 12. Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();

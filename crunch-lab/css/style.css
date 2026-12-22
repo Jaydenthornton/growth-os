@@ -70,25 +70,29 @@ section { scroll-margin-top: 90px; }
 a:focus-visible,
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-/* ---------- 4. Navigation ---------- */
+/* ---------- 4. Navigation (floating rounded bar) ---------- */
 .nav {
   position: fixed;
-  inset: 0 0 auto 0;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);           /* centres the bar */
+  width: min(1120px, calc(100% - 32px));
   z-index: 50;
-  background: var(--cream);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  transition: box-shadow 0.3s ease;
+  background: rgba(255, 231, 194, 0.92); /* cream, slightly see-through */
+  backdrop-filter: blur(10px);           /* blurs what's behind it */
+  border: 1px solid rgba(43, 26, 18, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.3s ease, top 0.3s ease;
 }
-.nav.is-scrolled { box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35); }
+.nav.is-scrolled { top: 10px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55); }
 
 .nav__inner {
-  max-width: 1300px;
-  margin: 0 auto;
-  height: 80px;
-  padding: 0 24px;
+  height: 68px;
+  padding: 0 10px 0 20px;
   display: grid;
   grid-template-columns: 1fr auto 1fr; /* left links | logo | right links */
-  grid-template-rows: 80px;             /* keeps links centred even though the logo is taller */
+  grid-template-rows: 68px;             /* keeps links centred even though the logo is taller */
   align-items: center;
 }
 
@@ -97,36 +101,39 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   margin: 0;
   padding: 0;
   display: flex;
-  justify-content: space-around;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 20px);
   font-family: var(--font-head);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
+.nav__links--left  { justify-content: flex-end;   padding-right: 28px; }
+.nav__links--right { justify-content: flex-start; padding-left: 28px; }
+.nav__links--right li:last-child { margin-left: auto; } /* pushes Order to the end */
+
 .nav__links a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
   text-decoration: none;
-  position: relative;
+  transition: background 0.2s ease;
 }
-/* Underline that grows on hover */
-.nav__links a::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: -4px;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.25s ease;
-}
-.nav__links a:hover::after { transform: scaleX(1); }
+/* Soft pill appears behind a link on hover */
+.nav__links a:hover { background: rgba(43, 26, 18, 0.08); }
+
+/* Order stands out as a button */
+.nav__links a.nav__order { background: var(--choc); color: var(--cream); padding: 10px 22px; }
+.nav__links a.nav__order:hover { background: var(--gold); color: var(--choc); }
 
 .nav__logo {
-  width: 150px;
+  width: 120px;
   align-self: start;
-  margin-top: 8px;           /* hangs below the bar like the mockup */
-  height: 0;                 /* takes no space, so the bar stays 80px tall */
-  animation: float 5s ease-in-out infinite;
-  transition: width 0.3s ease;
+  margin-top: -8px;          /* pokes out above and below the bar */
+  height: 0;                 /* takes no space, so the bar stays 68px tall */
+  transition: width 0.3s ease, transform 0.3s ease;
 }
-.nav__logo img { filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)); }
-.nav.is-scrolled .nav__logo { width: 100px; }
+.nav__logo:hover { transform: rotate(-6deg) scale(1.05); }
+.nav__logo img { filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)); animation: float 5s ease-in-out infinite; }
+.nav.is-scrolled .nav__logo { width: 92px; }
 
 .nav__toggle { display: none; }
 .nav__mobile { display: none; }
@@ -217,59 +224,144 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .socials__link:hover { transform: translateY(-4px) rotate(-8deg); background: var(--lime); color: var(--text); }
 .socials--dark .socials__link { color: var(--text); }
 
-/* ---------- 6. Menu ---------- */
+/* ---------- 6. Menu (tabs + flavour tiles) ---------- */
 .menu {
-  max-width: 1300px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 80px 20px;
   text-align: center;
 }
-.menu__wordmark { width: min(380px, 80%); margin: 0 auto 50px; }
+.menu__wordmark { width: min(380px, 80%); margin: 0 auto 36px; }
 
-.menu__grid {
+/* Tab bar */
+.menu-tabs {
+  position: relative;
+  display: inline-flex;
+  padding: 6px;
+  margin-bottom: 28px;
+  background: var(--cream);
+  border-radius: 999px;
+  max-width: 100%;
+}
+.menu-tabs__btn {
+  position: relative;
+  z-index: 1;                       /* sits above the slider */
+  border: 0;
+  background: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.menu-tabs__btn.is-active { color: var(--cream); }
+/* The dark pill that slides behind the active tab (JS sets its size + position) */
+.menu-tabs__slider {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  background: var(--choc);
+  border-radius: 999px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.4s ease;
+}
+
+/* Board holding the tiles */
+.menu-board {
+  background: var(--choc);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 36px);
+  box-shadow: var(--shadow);
+}
+.menu-panel.is-active .flavour { animation: tile-in 0.5s ease backwards; }
+/* Each tile pops in slightly after the one before */
+.menu-panel.is-active .flavour:nth-child(2) { animation-delay: 0.05s; }
+.menu-panel.is-active .flavour:nth-child(3) { animation-delay: 0.1s; }
+.menu-panel.is-active .flavour:nth-child(4) { animation-delay: 0.15s; }
+.menu-panel.is-active .flavour:nth-child(5) { animation-delay: 0.2s; }
+.menu-panel.is-active .flavour:nth-child(6) { animation-delay: 0.25s; }
+
+.flavours {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
   text-align: left;
 }
 
-.menu-card {
-  background: var(--choc);
+.flavour {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 22px 76px;
+  border-radius: var(--radius-md);
+  background: var(--choc-soft);
   color: var(--cream);
-  border-radius: var(--radius-lg);
-  padding: 36px 32px;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease;
+  cursor: default;
+  transition: transform 0.25s ease;
 }
-.menu-card:hover { transform: translateY(-8px) rotate(-0.5deg); }
+.flavour h3 { position: relative; font-size: 1.35rem; color: var(--white); }
+.flavour p  { position: relative; margin: 4px 0 0; font-size: 0.95rem; opacity: 0.8; }
 
-.menu-card__title {
-  font-size: 2rem;
-  text-align: center;
-  color: var(--white);
-  margin-bottom: 20px;
+/* Coloured circle on the left. On hover it grows and tints the whole tile */
+.flavour__swatch {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
 }
-.menu-card__list { list-style: none; margin: 0; padding: 0; }
-.menu-card__list li {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 0;
-  border-bottom: 1px dashed rgba(255, 231, 194, 0.2);
-}
-.menu-card__list li:last-child { border-bottom: 0; }
-.menu-card__list strong { font-family: var(--font-head); font-weight: 400; font-size: 1.35rem; color: var(--white); }
-.menu-card__list span { font-size: 0.95rem; opacity: 0.8; }
+.flavour:hover { transform: translateY(-4px); }
+.flavour:hover .flavour__swatch { transform: scale(14); opacity: 0.35; }
 
+/* Extra sauce picker */
 .extras {
-  max-width: 680px;
-  margin: 48px auto 32px;
-  padding: 24px 32px;
-  border-radius: 999px;
+  margin: 32px auto 28px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
   background: var(--cream);
-  font-size: 1.1rem;
+  max-width: 720px;
 }
-.extras p { margin: 0; }
-.extras__title { font-family: var(--font-head); font-size: 1.25rem; }
+.extras__title { margin: 0 0 14px; font-family: var(--font-head); font-size: 1.3rem; }
+.extras__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.sauce {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 2px solid var(--choc);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.sauce::before {               /* small colour dot */
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.sauce b { font-weight: 400; opacity: 0.7; }
+.sauce:hover { transform: translateY(-2px); }
+.sauce[aria-pressed="true"] { background: var(--choc); color: var(--cream); }
+.sauce[aria-pressed="true"] b { opacity: 1; }
+.sauce.is-popping { animation: pop 0.3s ease; }
+
+.extras__total { margin: 14px 0 0; font-weight: 700; }
+#extrasTotal { display: inline-block; }
+#extrasTotal.is-bumped { animation: pop 0.3s ease; }
 
 /* ---------- 7. Follow us + gallery ---------- */
 .follow {
@@ -323,40 +415,28 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 .gallery__chip:hover { transform: translateX(-50%) translateY(-3px); }
 
-/* ---------- 8. Scrolling banner (two crossing tapes) ---------- */
-.tapes {
-  position: relative;
-  height: 190px;
-  overflow: hidden;      /* hides the tilted ends */
-  display: grid;
-  place-items: center;
-}
-.tape {
-  position: absolute;
-  width: 110%;
-  padding: 16px 0;
+/* ---------- 8. Scrolling banner ---------- */
+.ticker {
+  background: var(--cream);
+  border-block: 1px solid rgba(43, 26, 18, 0.1);
   overflow: hidden;
+  padding: 18px 0;
   white-space: nowrap;
-  font-family: var(--font-head);
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
-  text-transform: uppercase;
-  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.5);
 }
-/* Pushed apart a little so both strips stay readable where they cross */
-.tape--choc { background: var(--choc); color: var(--cream); transform: translateY(-34px) rotate(-3deg); z-index: 2; }
-.tape--lime { background: var(--lime); color: var(--choc);  transform: translateY(34px) rotate(2.5deg); }
-
-.tape__track {
+.ticker__track {
   display: inline-flex;
-  animation: scroll-left 30s linear infinite;
+  animation: scroll-left 40s linear infinite;
 }
-.tape--reverse .tape__track { animation-direction: reverse; }
-.tapes:hover .tape__track { animation-play-state: paused; }
-
-.tape__group { display: inline-flex; align-items: center; }
-.tape__group span { padding: 0 22px; }
-.tape__group i { font-style: normal; color: var(--gold); }
-.tape--lime .tape__group i { color: var(--choc); }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__group { display: inline-flex; align-items: center; flex-shrink: 0; }
+/* flex-shrink: 0 stops the browser squashing items together when the strip is wider than the screen */
+.ticker__group > * { flex-shrink: 0; }
+.ticker__group span {
+  padding: 0 28px;
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+.ticker__group img { width: 46px; height: auto; display: block; }
 
 /* ---------- 9. Find us / live address box ---------- */
 .find {
@@ -554,6 +634,12 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @keyframes drift {
   to { transform: translate(80px, 60px) scale(1.15); }
 }
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+}
+@keyframes pop {
+  50% { transform: scale(1.15); }
+}
 @keyframes ripple {
   0% { transform: scale(0.2); opacity: 0.9; }
   100% { transform: scale(1.6); opacity: 0; }
@@ -574,9 +660,10 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 820px) {
   /* Hide the desktop links, show the hamburger */
   .nav__links { display: none; }
-  .nav__inner { grid-template-columns: 1fr auto 1fr; grid-template-rows: 70px; height: 70px; }
-  .nav__logo { grid-column: 2; width: 110px; }
-  .nav.is-scrolled .nav__logo { width: 70px; }
+  .nav { border-radius: 28px; }
+  .nav__inner { grid-template-columns: 1fr auto 1fr; grid-template-rows: 60px; height: 60px; }
+  .nav__logo { grid-column: 2; width: 96px; }
+  .nav.is-scrolled .nav__logo { width: 76px; }
 
   .nav__toggle {
     grid-column: 3;
@@ -615,6 +702,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
   .hero__buttons { gap: 16px; }
 
+  .menu-tabs__btn { padding: 9px 11px; font-size: 0.88rem; }
+  .flavours { grid-template-columns: 1fr; }
+
   /* Swipe sideways through the posts on phones */
   .gallery {
     grid-template-columns: none;
@@ -625,7 +715,6 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     padding-bottom: 12px;
   }
   .gallery__item { scroll-snap-align: center; }
-  .tapes { height: 170px; }
   .live-box__map { height: 300px; }
 }
 
