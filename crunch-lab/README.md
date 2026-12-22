@@ -32,7 +32,7 @@ Then open http://localhost:8000.
 |---|---|
 | Hero video | Save it as `images/hero.mp4`. It plays on its own. |
 | Gallery posts | The 3 boxes embed your Instagram post and 2 TikToks. To show a different post, change the code after `/p/` (Instagram) or the long video number (TikTok) in `index.html`. |
-| Truck / Asser & Anas photo | Replace the `<span>` inside `.about__photo` the same way |
+| Truck / Asser & Anas photo | Replace the `<span>` inside `.about__photo` with `<img src="images/truck.jpg" alt="The Crunch Lab truck">` |
 | Phone number | Search `04XXXXXXXX` in `index.html` |
 | Order link | The **Order Now** button currently opens Instagram. Change its `href` if you get an ordering page. |
 | Opening hours | Change both the `HOURS` list at the top of `js/main.js` **and** the text in `index.html` |
