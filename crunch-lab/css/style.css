@@ -394,7 +394,21 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   border: 0;
   display: block;
 }
-.gallery__item--insta { background: #fff; }
+.gallery__item--insta { background: #000; }
+/*
+  Cropping the Instagram embed:
+  - Instagram's video area is 4:5 with the 9:16 video in the middle (black bars each side).
+  - Making the iframe 142.2% wide makes the video itself exactly as wide as our box.
+  - left: -21.1% centres it, top: -54px hides Instagram's 54px header bar.
+  - Anything below the video (likes, comments) sits outside the box and is hidden.
+*/
+.gallery__item--insta iframe {
+  position: absolute;
+  width: 142.2%;
+  height: calc(100% + 54px + 300px);
+  left: -21.1%;
+  top: -54px;
+}
 
 /* Little "View on TikTok" button sitting on top of each box */
 .gallery__chip {
@@ -417,26 +431,38 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- 8. Scrolling banner ---------- */
 .ticker {
-  background: var(--cream);
-  border-block: 1px solid rgba(43, 26, 18, 0.1);
+  background: var(--choc);
   overflow: hidden;
-  padding: 18px 0;
+  padding: 22px 0;
   white-space: nowrap;
 }
 .ticker__track {
   display: inline-flex;
-  animation: scroll-left 40s linear infinite;
+  animation: scroll-left 45s linear infinite;
 }
 .ticker:hover .ticker__track { animation-play-state: paused; }
 .ticker__group { display: inline-flex; align-items: center; flex-shrink: 0; }
 /* flex-shrink: 0 stops the browser squashing items together when the strip is wider than the screen */
 .ticker__group > * { flex-shrink: 0; }
 .ticker__group span {
-  padding: 0 28px;
+  padding: 0 32px;
   font-family: var(--font-head);
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  color: var(--cream);
 }
-.ticker__group img { width: 46px; height: auto; display: block; }
+/* Every other word is see-through with just an outline */
+.ticker__group span.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cream);
+}
+/* Small gold dot between words */
+.ticker__group i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
 
 /* ---------- 9. Find us / live address box ---------- */
 .find {

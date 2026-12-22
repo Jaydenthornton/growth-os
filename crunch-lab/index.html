@@ -234,7 +234,9 @@
         To change a post: swap the long number (TikTok) or the code after /p/ (Instagram).
       -->
       <div class="gallery">
-        <!-- 1. Instagram post -->
+        <!-- 1. Instagram post.
+             The embed is made bigger than the box and shifted so only the video shows;
+             Instagram's header, likes and comments are hidden outside the box. -->
         <div class="gallery__item gallery__item--insta reveal">
           <iframe src="https://www.instagram.com/p/DguaiovpL5k/embed/"
                   title="Crunch Lab Instagram post" loading="lazy" scrolling="no"
@@ -261,12 +263,14 @@
     </section>
 
     <!-- ============ SCROLLING BANNER ============ -->
-    <!-- A plain strip like the mockup. JS copies the words until they fill any screen -->
+    <!-- Bold chocolate strip. JS copies the words until they fill any screen -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
         <div class="ticker__group">
-          <span>The Crunch Lab</span><img src="images/logo-badge.png" alt="" />
-          <span>Rouse Hill</span><img src="images/logo-badge.png" alt="" />
+          <span>The Crunch Lab</span><i></i>
+          <span class="is-outline">Crunch Waffles</span><i></i>
+          <span>Zalabia</span><i></i>
+          <span class="is-outline">Loaded Cookies</span><i></i>
         </div>
       </div>
     </div>
