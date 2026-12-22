@@ -224,90 +224,53 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .socials__link:hover { transform: translateY(-4px) rotate(-8deg); background: var(--lime); color: var(--text); }
 .socials--dark .socials__link { color: var(--text); }
 
-/* ---------- 6. Menu (tabs + flavour tiles) ---------- */
+/* ---------- 6. Menu (3 cards like the mockup) ---------- */
 .menu {
-  max-width: 1100px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 80px 20px;
   text-align: center;
 }
 .menu__wordmark { width: min(380px, 80%); margin: 0 auto 36px; }
 
-/* Tab bar */
-.menu-tabs {
-  position: relative;
-  display: inline-flex;
-  padding: 6px;
-  margin-bottom: 28px;
-  background: var(--cream);
-  border-radius: 999px;
-  max-width: 100%;
-}
-.menu-tabs__btn {
-  position: relative;
-  z-index: 1;                       /* sits above the slider */
-  border: 0;
-  background: none;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-family: var(--font-head);
-  font-size: 1.1rem;
-  color: var(--text);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-.menu-tabs__btn.is-active { color: var(--cream); }
-/* The dark pill that slides behind the active tab (JS sets its size + position) */
-.menu-tabs__slider {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 0;
-  width: 0;
-  background: var(--choc);
-  border-radius: 999px;
-  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.4s ease;
-}
-
-/* Board holding the tiles */
-.menu-board {
-  background: var(--choc);
-  border-radius: var(--radius-lg);
-  padding: clamp(20px, 3vw, 36px);
-  box-shadow: var(--shadow);
-}
-.menu-panel.is-active .flavour { animation: tile-in 0.5s ease backwards; }
-/* Each tile pops in slightly after the one before */
-.menu-panel.is-active .flavour:nth-child(2) { animation-delay: 0.05s; }
-.menu-panel.is-active .flavour:nth-child(3) { animation-delay: 0.1s; }
-.menu-panel.is-active .flavour:nth-child(4) { animation-delay: 0.15s; }
-.menu-panel.is-active .flavour:nth-child(5) { animation-delay: 0.2s; }
-.menu-panel.is-active .flavour:nth-child(6) { animation-delay: 0.25s; }
-
-.flavours {
+/* Three cards in a row (stack on smaller screens) */
+.menu__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;   /* two columns, so 6 or 4 items always fill evenly */
-  column-gap: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  align-items: start;
   text-align: left;
 }
 
-/* Each flavour is one row on the menu board */
+.menu-card {
+  background: var(--choc);
+  color: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 32px 22px 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-card:hover { transform: translateY(-8px); box-shadow: 0 30px 50px -24px rgba(43, 26, 18, 0.6); }
+
+.menu-card__title {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+/* One row per flavour */
 .flavour {
   position: relative;
-  padding: 20px 16px 20px 44px;
-  border-bottom: 1px dashed rgba(255, 231, 194, 0.18);
-  color: var(--cream);
+  padding: 12px 12px 12px 40px;
+  border-radius: 16px;
   cursor: default;
 }
-/* No line under the bottom row (the last 2 items, since there are 2 columns) */
-.flavour:nth-last-child(-n+2) { border-bottom: 0; }
-
 /* Coloured wash that slides in from the left on hover */
 .flavour::before {
   content: "";
   position: absolute;
-  inset: 6px 0;
+  inset: 0;
   border-radius: 16px;
   background: var(--swatch);
   opacity: 0.18;
@@ -319,34 +282,34 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .flavour h3 {
   position: relative;
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-size: 1.35rem;
   color: var(--white);
   transition: transform 0.3s ease;
 }
 .flavour p {
   position: relative;
   margin: 2px 0 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   opacity: 0.75;
   transition: transform 0.3s ease;
 }
 .flavour:hover h3,
-.flavour:hover p { transform: translateX(6px); }
+.flavour:hover p { transform: translateX(5px); }
 
 /* Small colour dot next to the name */
 .flavour__swatch {
   position: absolute;
-  left: 16px;
-  top: 31px;
-  width: 16px;
-  height: 16px;
+  left: 14px;
+  top: 21px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--swatch);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .flavour:hover .flavour__swatch {
   transform: scale(1.3);
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08);
 }
 
 /* Extra sauce picker */
@@ -688,9 +651,6 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @keyframes drift {
   to { transform: translate(80px, 60px) scale(1.15); }
 }
-@keyframes tile-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-}
 @keyframes pop {
   50% { transform: scale(1.15); }
 }
@@ -756,10 +716,6 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
   .hero__buttons { gap: 16px; }
 
-  .menu-tabs__btn { padding: 9px 11px; font-size: 0.88rem; }
-  .flavours { grid-template-columns: 1fr; }
-  .flavour { padding-left: 40px; }
-  .flavour:nth-last-child(2) { border-bottom: 1px dashed rgba(255, 231, 194, 0.18); }
 
   /* Swipe sideways through the posts on phones */
   .gallery {

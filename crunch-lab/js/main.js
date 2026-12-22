@@ -205,39 +205,7 @@ window.addEventListener("resize", () => {
   resizeTimer = setTimeout(() => tracks.forEach(fillStrip), 200);
 });
 
-/* ---------- 10. Menu tabs ---------- */
-const tabButtons = document.querySelectorAll(".menu-tabs__btn");
-const slider = document.querySelector(".menu-tabs__slider");
-
-// Moves the dark pill so it sits exactly behind the given button
-function moveSlider(button) {
-  slider.style.width = `${button.offsetWidth}px`;
-  slider.style.transform = `translateX(${button.offsetLeft}px)`;
-}
-
-tabButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    // Switch which button looks active
-    tabButtons.forEach((b) => {
-      b.classList.toggle("is-active", b === button);
-      b.setAttribute("aria-selected", String(b === button));
-    });
-    // Show the matching panel, hide the others
-    document.querySelectorAll(".menu-panel").forEach((panel) => {
-      const show = panel.id === button.dataset.panel;
-      panel.hidden = !show;
-      panel.classList.toggle("is-active", show);
-    });
-    moveSlider(button);
-  });
-});
-
-// Place the slider under the first tab once fonts have loaded (they change the width)
-const activeTab = () => document.querySelector(".menu-tabs__btn.is-active");
-document.fonts.ready.then(() => moveSlider(activeTab()));
-window.addEventListener("resize", () => moveSlider(activeTab()));
-
-/* ---------- 11. Extra sauce picker ---------- */
+/* ---------- 10. Extra sauce picker ---------- */
 const sauces = document.querySelectorAll(".sauce");
 const extrasTotal = document.getElementById("extrasTotal");
 
@@ -264,5 +232,5 @@ sauces.forEach((sauce) => {
   });
 });
 
-/* ---------- 12. Footer year ---------- */
+/* ---------- 11. Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -95,17 +95,11 @@
     <section class="menu" id="menu">
       <img src="images/logo-wordmark.png" alt="The Crunch Lab" class="menu__wordmark reveal" />
 
-      <!-- Tabs: click one to switch category. JS moves the lime slider behind it -->
-      <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
-        <span class="menu-tabs__slider" aria-hidden="true"></span>
-        <button class="menu-tabs__btn is-active" role="tab" aria-selected="true" data-panel="waffles">Crunch Waffles</button>
-        <button class="menu-tabs__btn" role="tab" aria-selected="false" data-panel="zalabia">Zalabia</button>
-        <button class="menu-tabs__btn" role="tab" aria-selected="false" data-panel="cookies">Loaded Cookies</button>
-      </div>
-
-      <!-- One panel per tab. Each tile's --swatch colour matches the flavour -->
-      <div class="menu-board reveal">
-        <div class="menu-panel is-active" id="waffles" role="tabpanel">
+      <!-- Three cards side by side, like the original mockup.
+           Each flavour's --swatch colour is used for its dot and hover glow. -->
+      <div class="menu__grid">
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Crunch Waffles</h2>
           <div class="flavours">
             <article class="flavour" style="--swatch: #6b8f3a">
               <span class="flavour__swatch"></span>
@@ -138,9 +132,10 @@
               <p>Plain waffle, our chocolate base</p>
             </article>
           </div>
-        </div>
+        </article>
 
-        <div class="menu-panel" id="zalabia" role="tabpanel" hidden>
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Zalabia</h2>
           <div class="flavours">
             <article class="flavour" style="--swatch: #6b8f3a">
               <span class="flavour__swatch"></span>
@@ -173,9 +168,10 @@
               <p>Honey syrup or icing sugar</p>
             </article>
           </div>
-        </div>
+        </article>
 
-        <div class="menu-panel" id="cookies" role="tabpanel" hidden>
+        <article class="menu-card reveal">
+          <h2 class="menu-card__title">Loaded Cookies</h2>
           <div class="flavours">
             <article class="flavour" style="--swatch: #93c572">
               <span class="flavour__swatch"></span>
@@ -198,7 +194,7 @@
               <p>Bueno spread, crushed Bueno</p>
             </article>
           </div>
-        </div>
+        </article>
       </div>
 
       <!-- Extra sauce picker: tap sauces to add them, the total updates -->
